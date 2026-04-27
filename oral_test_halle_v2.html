@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The World Is Still Listening — Halle</title>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; background:#0e0e0e; }
+body { font-family: 'Georgia', 'STSong', 'SimSun', serif; color:#fff; }
+
+:root {
+  --red:   #C0392B;
+  --gold:  #D4AF37;
+  --soft:  #E8C97A;
+  --dim:   #4a4a4a;
+  --grey:  #888;
+  --light: #ccc;
+  --bg:    #0e0e0e;
+}
+
+/* animated bg */
+@keyframes bg-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.deck {
+  position:relative; width:100vw; height:100vh;
+  background: radial-gradient(ellipse at 70% 50%, rgba(192,57,43,.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 30% 80%, rgba(212,175,55,.03) 0%, transparent 50%),
+              #0e0e0e;
+}
+
+/* slide */
+.slide {
+  position:absolute; inset:0;
+  display:grid; grid-template-columns: 56% 44%;
+  opacity:0; transition:opacity .65s ease;
+  pointer-events:none;
+}
+.slide.active { opacity:1; pointer-events:all; }
+
+/* red bar */
+.slide::before {
+  content:''; position:absolute; left:0; top:0;
+  width:4px; height:100%;
+  background: linear-gradient(to bottom, var(--red) 0%, rgba(192,57,43,.3) 100%);
+}
+
+/* columns */
+.left  { padding:26px 28px 18px 42px; display:flex; flex-direction:column; }
+.right { position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+
+/* ── HEADER ── */
+.hdr { flex-shrink:0; }
+.zh { font-size:clamp(2.8rem,5vw,4.6rem); font-weight:700; letter-spacing:.18em; line-height:1; }
+.en { font-size:clamp(.82rem,1.2vw,1.05rem); color:var(--gold); margin-top:7px; letter-spacing:.06em; }
+.rule { height:1px; background:linear-gradient(to right,rgba(212,175,55,.6),transparent); margin:10px 0 8px; }
+
+/* ── FLOW MAP ── */
+.flow { flex:1; display:flex; flex-direction:column; gap:0; overflow:hidden; }
+
+/* each row = one beat of the speech */
+.beat {
+  display:flex; gap:10px; align-items:stretch;
+  padding:5px 0;
+}
+
+/* timeline column */
+.tl { width:16px; flex-shrink:0; display:flex; flex-direction:column; align-items:center; }
+.node { width:9px; height:9px; border-radius:50%; flex-shrink:0; margin-top:4px; }
+.node-gold { background:var(--gold); box-shadow:0 0 6px rgba(212,175,55,.5); }
+.node-red  { background:var(--red);  box-shadow:0 0 6px rgba(192,57,43,.5); }
+.node-dim  { background:#333; width:7px; height:7px; margin-top:5px; }
+.tl-line   { flex:1; width:1px; background:rgba(212,175,55,.12); margin:3px 0; }
+
+/* beat content */
+.bc { flex:1; padding-bottom:4px; }
+
+/* beat anchor — the ONE word/phrase you see first */
+.anc {
+  font-size:clamp(.82rem,1.2vw,1.02rem);
+  font-weight:700; letter-spacing:.03em; line-height:1.3;
+}
+.anc-gold  { color:var(--gold); }
+.anc-red   { color:var(--red); }
+.anc-white { color:#fff; }
+
+/* keyword clusters */
+.kw-row {
+  display:flex; flex-wrap:wrap;
+  gap:2px 7px; margin-top:3px;
+}
+.k {
+  font-size:clamp(.62rem,.92vw,.82rem);
+  line-height:1.5; color:var(--grey);
+}
+.k-lit  { color:var(--light); }
+.k-gold { color:var(--soft); }
+.k-red  { color:#e07070; }
+.sep    { color:var(--dim); }
+
+/* italic memory line */
+.mem {
+  font-style:italic;
+  font-size:clamp(.62rem,.9vw,.8rem);
+  color:#777; margin-top:3px; line-height:1.5;
+}
+
+/* bridge */
+.bridge {
+  display:flex; align-items:center; gap:8px; margin-top:3px;
+}
+.bridge-q { font-size:clamp(.72rem,1.05vw,.9rem); font-weight:700; color:var(--red); }
+.bridge-arr { color:var(--dim); font-size:1.1rem; }
+
+/* footer */
+.foot { font-size:.6rem; color:var(--dim); letter-spacing:.08em; padding-top:8px; flex-shrink:0; }
+
+/* ════════ ALTAR VISUAL ════════ */
+.altar { width:94%; height:90%; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; }
+.glow-pool { position:absolute; bottom:30px; width:320px; height:240px; background:radial-gradient(ellipse at center bottom,rgba(212,175,55,.07) 0%,transparent 60%); }
+
+@keyframes s-rise { 0%{transform:translateY(0)scaleX(1);opacity:.55} 100%{transform:translateY(-220px)scaleX(.3);opacity:0} }
+.smokes { position:absolute; bottom:160px; display:flex; gap:28px; }
+.s { width:3px; border-radius:40px; background:linear-gradient(to top,rgba(230,200,140,.75),transparent); animation:s-rise 3.4s ease-out infinite; position:relative; }
+.s::after { content:''; position:absolute; top:0; left:-9px; width:20px; height:100px; background:radial-gradient(ellipse,rgba(200,175,130,.1) 0%,transparent 70%); border-radius:50%; animation:s-rise 3.4s ease-out infinite; }
+.s:nth-child(1){height:62px}
+.s:nth-child(2){height:55px;animation-delay:.9s}.s:nth-child(2)::after{animation-delay:.9s}
+.s:nth-child(3){height:58px;animation-delay:1.8s}.s:nth-child(3)::after{animation-delay:1.8s}
+
+.sticks { position:absolute; bottom:82px; display:flex; gap:13px; align-items:flex-end; }
+.stick  { width:3px; border-radius:2px; background:linear-gradient(to top,#7a3010,#c89040); position:relative; }
+@keyframes ember { from{box-shadow:0 0 4px #ff5500,0 0 10px rgba(255,80,0,.4)} to{box-shadow:0 0 9px #ff8800,0 0 20px rgba(255,130,0,.6)} }
+.tip { width:6px; height:6px; background:#ff5500; border-radius:50%; position:absolute; top:-3px; left:-1.5px; animation:ember 1.6s ease-in-out infinite alternate; }
+
+.bowls { position:absolute; bottom:74px; display:flex; gap:24px; align-items:flex-end; }
+.bowl { width:40px; height:22px; background:linear-gradient(to bottom,#d4af37,#8b7030); border-radius:50% 50% 40% 40%; position:relative; }
+.bowl::before { content:''; position:absolute; top:4px; left:4px; right:4px; height:7px; background:rgba(255,255,255,.12); border-radius:50%; }
+
+.platform { position:absolute; bottom:60px; width:240px; height:14px; background:linear-gradient(to bottom,#5c3a18,#3a200e); border-radius:4px 4px 0 0; box-shadow:0 4px 24px rgba(0,0,0,.6); }
+.altar-cap { position:absolute; bottom:14px; font-size:.68rem; color:#3a3a3a; font-style:italic; text-align:center; }
+.deco { position:absolute; font-size:clamp(9rem,18vw,16rem); font-weight:700; color:rgba(255,255,255,.022); right:6px; bottom:-18px; user-select:none; pointer-events:none; }
+
+/* ════════ SPIRIT VISUAL ════════ */
+.spirit { width:94%; height:90%; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; }
+
+@keyframes rp { 0%{transform:scale(.2);opacity:.65} 100%{transform:scale(3.2);opacity:0} }
+.ring { position:absolute; width:90px; height:90px; border-radius:50%; border:1px solid rgba(192,57,43,.4); animation:rp 4.2s ease-out infinite; }
+.ring:nth-child(2){animation-delay:1.4s;border-color:rgba(212,175,55,.28)}
+.ring:nth-child(3){animation-delay:2.8s;border-color:rgba(255,255,255,.1)}
+
+@keyframes glow-pulse {
+  from{text-shadow:0 0 28px rgba(212,175,55,.3),0 0 60px rgba(192,57,43,.12)}
+  to  {text-shadow:0 0 52px rgba(212,175,55,.6),0 0 100px rgba(192,57,43,.28)}
+}
+.ling { font-size:clamp(6.5rem,11vw,9.5rem); font-weight:700; z-index:2; animation:glow-pulse 4s ease-in-out infinite alternate; }
+
+/* inline icon rows (left column) */
+.icon-row { display:flex; gap:14px; margin-top:5px; flex-wrap:wrap; }
+.iitem { display:flex; align-items:center; gap:5px; }
+.iitem-icon { font-size:1.1rem; opacity:.75; line-height:1; }
+.iitem-lbl { font-size:.68rem; color:var(--grey); letter-spacing:.03em; }
+
+/* ════════ NAV ════════ */
+.nav { position:fixed; bottom:20px; right:26px; display:flex; gap:9px; z-index:200; }
+.nb  { width:34px; height:34px; border:1px solid rgba(212,175,55,.3); background:rgba(0,0,0,.5); color:var(--gold); font-size:.95rem; cursor:pointer; border-radius:4px; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+.nb:hover { background:rgba(212,175,55,.14); border-color:var(--gold); }
+.nav-dots { position:fixed; bottom:28px; left:50%; transform:translateX(-50%); display:flex; gap:7px; z-index:200; }
+.nd { width:5px; height:5px; border-radius:50%; background:#2a2a2a; transition:background .3s; }
+.nd.on { background:var(--gold); }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ══════════════ SLIDE 1 ══════════════ -->
+<div class="slide active" id="s1">
+  <div class="left">
+
+    <div class="hdr">
+      <div class="zh">祭  祀</div>
+      <div class="en">The Ritual of Presence &nbsp;·&nbsp; Jì sì</div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="flow">
+
+      <!-- beat 1: open -->
+      <div class="beat">
+        <div class="tl"><div class="node node-gold"></div><div class="tl-line"></div></div>
+        <div class="bc">
+          <div class="anc anc-gold">OPEN — the picture</div>
+          <div class="kw-row">
+            <span class="k k-lit">altar</span><span class="sep">·</span>
+            <span class="k k-lit">incense smoke</span><span class="sep">·</span>
+            <span class="k k-lit">food</span>
+          </div>
+          <div class="kw-row">
+            <span class="k">every day / month / year</span><span class="sep">·</span>
+            <span class="k">family &amp; hometown</span>
+          </div>
+          <div class="kw-row">
+            <span class="k k-lit">honour the loved &amp; lost</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- beat 2: universal -->
+      <div class="beat">
+        <div class="tl"><div class="node node-dim"></div><div class="tl-line"></div></div>
+        <div class="bc">
+          <div class="anc anc-white">UNIVERSAL</div>
+          <div class="kw-row">
+            <span class="k">all over the world</span><span class="sep">·</span>
+            <span class="k k-lit">remember · feel close</span>
+          </div>
+          <div class="mem">"that's exactly what this is"</div>
+        </div>
+      </div>
+
+      <!-- beat 3: qingming -->
+      <div class="beat">
+        <div class="tl"><div class="node node-red"></div><div class="tl-line"></div></div>
+        <div class="bc">
+          <div class="anc anc-red">QINGMING · every April</div>
+          <div class="kw-row">
+            <span class="k k-lit">millions travel</span><span class="sep">·</span>
+            <span class="k k-lit">hometowns</span><span class="sep">·</span>
+            <span class="k k-lit">sweep graves</span>
+          </div>
+          <div class="kw-row">
+            <span class="k k-gold">their favourite dishes</span><span class="sep">·</span>
+            <span class="k">tea · wine · pour</span>
+          </div>
+          <div class="kw-row">
+            <span class="k k-lit">got married</span><span class="sep">·</span>
+            <span class="k k-lit">got into uni</span><span class="sep">·</span>
+            <span class="k k-gold">wishes · blessings</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- beat 4: key line -->
+      <div class="beat">
+        <div class="tl"><div class="node node-gold"></div><div class="tl-line"></div></div>
+        <div class="bc">
+          <div class="mem">"less like a sad ceremony — more like visiting someone you love"</div>
+        </div>
+      </div>
+
+      <!-- beat 5: bridge -->
+      <div class="beat">
+        <div class="tl"><div class="node node-red"></div></div>
+        <div class="bc">
+          <div class="bridge">
+            <div class="bridge-q">WHY go through all this trouble?</div>
+            <div class="bridge-arr">→</div>
+          </div>
+          <div class="kw-row" style="margin-top:4px">
+            <span class="k">not just tradition</span><span class="sep">·</span>
+            <span class="k k-lit">something deep down</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="foot">1 / 2 &nbsp;·&nbsp; The World Is Still Listening &nbsp;·&nbsp; Halle</div>
+  </div>
+
+  <div class="right">
+    <div class="altar">
+      <div class="glow-pool"></div>
+      <div class="smokes">
+        <div class="s"></div><div class="s"></div><div class="s"></div>
+      </div>
+      <div class="sticks">
+        <div class="stick" style="height:108px"><div class="tip"></div></div>
+        <div class="stick" style="height:124px"><div class="tip"></div></div>
+        <div class="stick" style="height:100px"><div class="tip"></div></div>
+      </div>
+      <div class="bowls">
+        <div class="bowl"></div>
+        <div class="bowl" style="width:48px;height:26px"></div>
+        <div class="bowl"></div>
+      </div>
+      <div class="platform"></div>
+      <div class="altar-cap">香烟升起 &nbsp;·&nbsp; incense rising toward the unseen</div>
+    </div>
+    <div class="deco">魂</div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 2 ══════════════ -->
+<div class="slide" id="s2">
+  <div class="left">
+
+    <div class="hdr">
+      <div class="zh" style="font-size:clamp(2.4rem,4.3vw,3.8rem);letter-spacing:.14em">万物有灵</div>
+      <div class="en">Everything Has a Spirit &nbsp;·&nbsp; The Answer</div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="flow">
+
+      <!-- beat 1: answer -->
+      <div class="beat">
+        <div class="tl"><div class="node node-gold"></div><div class="tl-line"></div></div>
+        <div class="bc">
+          <div class="anc anc-gold">ANSWER — haven't really left</div>
+          <div class="kw-row">
+            <span class="k">not physical</span><span class="sep">·</span>
+            <span class="k k-lit">spiritual form</span>
+          </div>
+          <div class="kw-row">
+            <span class="k k-gold">smoke = words</span><span class="sep">·</span>
+            <span class="k k-gold">food = gift</span>
+          </div>
+          <div class="mem">"same as cooking for someone you love who lives far away"</div>
+        </div>
+      </div>
+
+      <!-- beat 2: 万物有灵 -->
+      <div class="beat">
+        <div class="tl"><div class="node node-red"></div><div class="tl-line"></div></div>
+        <div class="bc">
+          <div class="anc anc-red">万物有灵 — thousands of years</div>
+          <div class="kw-row">
+            <span class="k k-gold">trees · rivers · mountains</span><span class="sep">·</span>
+            <span class="k k-lit">all have spirits</span>
+          </div>
+          <div class="icon-row">
+            <div class="iitem"><span class="iitem-icon">🌲</span><span class="iitem-lbl">trees</span></div>
+            <div class="iitem"><span class="iitem-icon">🏔️</span><span class="iitem-lbl">mountains</span></div>
+            <div class="iitem"><span class="iitem-icon">🌊</span><span class="iitem-lbl">rivers</span></div>
+          </div>
+          <div class="kw-row">
+            <span class="k">ancient tree</span><span class="sep">→</span>
+            <span class="k k-lit">respected · community member</span>
+          </div>
+          <div class="kw-row">
+            <span class="k">if everything has a spirit</span><span class="sep">→</span>
+            <span class="k k-gold">so do our ancestors</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- beat 3: no hard line -->
+      <div class="beat">
+        <div class="tl"><div class="node node-dim"></div><div class="tl-line"></div></div>
+        <div class="bc">
+          <div class="anc anc-white">no hard line: living ↔ dead</div>
+          <div class="kw-row">
+            <span class="k k-lit">relationship doesn't end</span>
+          </div>
+          <div class="kw-row">
+            <span class="k">still talk</span><span class="sep">·</span>
+            <span class="k">still care</span><span class="sep">·</span>
+            <span class="k">still watch over you</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- beat 4: worldwide -->
+      <div class="beat">
+        <div class="tl"><div class="node node-dim"></div><div class="tl-line"></div></div>
+        <div class="bc">
+          <div class="anc anc-white">worldwide — same core</div>
+          <div class="icon-row">
+            <div class="iitem"><span class="iitem-icon">🌸</span><span class="iitem-lbl">flowers</span></div>
+            <div class="iitem"><span class="iitem-icon">🕯️</span><span class="iitem-lbl">candles</span></div>
+            <div class="iitem"><span class="iitem-icon">🙏</span><span class="iitem-lbl">prayers</span></div>
+          </div>
+          <div class="kw-row">
+            <span class="k k-gold">love doesn't just stop</span><span class="sep">·</span>
+            <span class="k">story doesn't finish</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- beat 5: close -->
+      <div class="beat">
+        <div class="tl"><div class="node node-red"></div></div>
+        <div class="bc">
+          <div class="anc anc-red">CLOSE</div>
+          <div class="kw-row">
+            <span class="k k-red">not superstition</span><span class="sep">·</span>
+            <span class="k k-lit">family reunion</span><span class="sep">·</span>
+            <span class="k k-lit">conversation never ended</span>
+          </div>
+          <div class="kw-row" style="margin-top:2px">
+            <span class="k k-gold">"still a place at the table"</span>
+          </div>
+          <div class="kw-row">
+            <span class="k k-gold">"we know you're listening"</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="foot">2 / 2 &nbsp;·&nbsp; The World Is Still Listening &nbsp;·&nbsp; Halle</div>
+  </div>
+
+  <div class="right">
+    <div class="spirit">
+      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      <div class="ling">灵</div>
+    </div>
+    <div class="deco">魂</div>
+  </div>
+</div>
+
+</div>
+
+<!-- nav -->
+<div class="nav">
+  <button class="nb" onclick="go(-1)">&#8592;</button>
+  <button class="nb" onclick="go(1)">&#8594;</button>
+</div>
+<div class="nav-dots">
+  <div class="nd on" id="d0"></div>
+  <div class="nd"    id="d1"></div>
+</div>
+
+<script>
+  let cur = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots   = [document.getElementById('d0'), document.getElementById('d1')];
+  function go(dir) {
+    slides[cur].classList.remove('active'); dots[cur].classList.remove('on');
+    cur = (cur + dir + 2) % 2;
+    slides[cur].classList.add('active');    dots[cur].classList.add('on');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key==='ArrowRight'||e.key==='ArrowDown') go(1);
+    if (e.key==='ArrowLeft' ||e.key==='ArrowUp')   go(-1);
+  });
+</script>
+</body>
+</html>
